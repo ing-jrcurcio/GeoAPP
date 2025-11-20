@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Geoportal de Servicios Públicos</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" />
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- Panel lateral -->
+  <div id="sidebar" class="sidebar">
+    <div class="sidebar-header">
+      <div class="logo">
+        <span class="logo-icon">🗺️</span>
+        <h1>Geoportal de Servicios Públicos</h1>
+      </div>
+    </div>
+
+    <div class="sidebar-content">
+      <!-- Búsqueda de Barrios -->
+      <div class="section">
+        <div class="section-header">
+          <span class="section-icon">🔍</span>
+          <h3>Buscar Barrio</h3>
+        </div>
+        <div class="form-group">
+          <input type="text" id="buscarBarrio" placeholder="Escribe el nombre del barrio...">
+          <div id="resultadosBarrios" class="search-results"></div>
+          <button class="btn-primary" onclick="buscarBarrioPorNombre()">Buscar</button>
+        </div>
+      </div>
+
+      <!-- Información del Barrio -->
+      <div id="infoBarrio" class="section info-section">
+        <div class="section-header">
+          <span class="section-icon">📊</span>
+          <h3>Información del Barrio</h3>
+        </div>
+        <div id="detallesBarrio" class="info-content"></div>
+      </div>
+
+      <!-- Formulario de Reportes -->
+      <div class="section report-section">
+        <div class="section-header">
+          <span class="section-icon">📢</span>
+          <h3>Enviar Reporte</h3>
+        </div>
+        <div class="form-group">
+          <input type="text" id="nombreReporte" placeholder="Tu nombre">
+          <select id="tipoRequerimiento">
+            <option value="">-- Selecciona tipo --</option>
+            <option value="Agua Potable">💧 Agua Potable</option>
+            <option value="Alcantarillado">🚰 Alcantarillado</option>
+            <option value="Bomberos">🚒 Bomberos</option>
+            <option value="Policía">👮 Policía</option>
+            <option value="Salud">🏥 Salud</option>
+            <option value="Otro">📋 Otro</option>
+          </select>
+          <textarea id="comentariosReporte" placeholder="Describe el problema..." rows="3"></textarea>
+          <div class="location-options">
+            <button class="btn-secondary" onclick="obtenerUbicacion()">📍 Usar mi ubicación</button>
+            <button class="btn-secondary" onclick="activarModoReporte()" id="btnSeleccionarMapa">🗺️ Seleccionar en mapa</button>
+          </div>
+          <div id="coordenadasReporte" class="coordinates-display"></div>
+          <button class="btn-success" onclick="enviarReporte()">✅ Enviar Reporte</button>
+        </div>
+      </div>
+
+      <!-- Capas -->
+      <div class="section">
+        <div class="section-header">
+          <span class="section-icon">🗂️</span>
+          <h3>Capas Disponibles</h3>
+          <div class="capa-indicator" id="capaIndicator">
+            <span id="capasActivasCount">0</span> activas
+          </div>
+        </div>
+        <div id="capas" class="layers-list"></div>
+        <div class="toggle-section">
+          <label class="toggle-label">
+            <input type="checkbox" id="toggleEtiquetas" checked onchange="toggleEtiquetasBarrios(this.checked)">
+            <span class="toggle-slider"></span>
+            🏷️ Mostrar etiquetas de barrios
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <!-- Status -->
+    <div id="status" class="status"></div>
+  </div>
+
+  <!-- Mapa -->
+  <div id="map"></div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
